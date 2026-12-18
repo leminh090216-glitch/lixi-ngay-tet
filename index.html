@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hái Lộc Đầu Xuân</title>
+<meta name="claude:search" content="Trò chơi ngày Tết Hái Lộc Đầu Xuân: chọn phong bao lì xì đỏ treo trên cây đào trước sân nhà để mở ra lộc đầu năm và lời chúc. Có 9 phong bao, mỗi lần mở hiện số tiền lì xì và câu chúc, cộng dồn tổng lộc, có nút chơi lại. Giao diện tông hồng đào, đỏ và vàng, giống trò bốc lì xì may mắn.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fbf3e9,#241013);
+  --card:light-dark(#fffaf3,#33181c);
+  --line:light-dark(#efdccb,#4c2a2f);
+  --ink:light-dark(#3a2326,#f6e6dc);
+  --soft:light-dark(#7a5a5c,#d4b8b0);
+  --maroon:light-dark(#8b2635,#f0a3a8);
+  --red:#c62a30;--red2:#9e1b22;--gold:#f3c34f;--gold2:#c98a1c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+header{border-bottom:1px solid var(--line)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+.top{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px Lora,serif;color:var(--maroon)}
+.brand i{width:30px;height:30px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.pill{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px;display:inline-flex;gap:6px;align-items:center;min-height:40px}
+.pill:hover{border-color:var(--maroon)}
+.hero{text-align:center;padding:28px 0 22px}
+.eyebrow{display:flex;justify-content:center;align-items:center;gap:10px;color:var(--maroon);font-size:12px;font-weight:600;letter-spacing:.12em}
+.eyebrow::before,.eyebrow::after{content:"";width:40px;height:1px;background:currentColor;opacity:.5}
+h1{font:700 clamp(34px,6vw,54px)/1.05 Lora,serif;color:var(--maroon);margin:10px 0 8px}
+.hero p{margin:0;color:var(--soft);font-size:15px}
+.scene{position:relative;aspect-ratio:1108/490;border-radius:20px;overflow:hidden;box-shadow:0 12px 40px -18px #a0453c88;border:1px solid #e8b49c;user-select:none}
+.scene>img{width:100%;height:100%;display:block}
+.petal{position:absolute;top:-10px;width:8px;height:6px;border-radius:60% 0 60% 0;background:#f3a6b8;opacity:.85;animation:fall linear infinite;pointer-events:none}
+@keyframes fall{to{transform:translate(-60px,560px) rotate(540deg)}}
+.env{position:absolute;width:3.159%;height:10%;border:0;padding:0;background:none;border-radius:4px;transform-origin:50% -30%;animation:sway var(--t,3s) ease-in-out infinite;--a:4deg}
+.env img{width:100%;height:100%;display:block;border-radius:4px;filter:drop-shadow(0 3px 3px #7a2a2a55);pointer-events:none}
+.env .s{position:absolute;left:50%;bottom:100%;width:1.5px;height:40%;background:#6b3a2e;translate:-50% 0;pointer-events:none}
+@keyframes sway{0%,100%{rotate:0deg}25%{rotate:var(--a)}75%{rotate:calc(var(--a) * -1)}}
+.env::before{content:"";position:absolute;inset:-14%;border-radius:8px}
+.env:not(.open):hover,.env:not(.open):focus-visible{animation:swing .7s ease-in-out infinite}
+.env:not(.open):hover::before,.env:not(.open):focus-visible::before{box-shadow:0 0 0 3px #ffe08acc,0 0 22px 6px #ffd76a99}
+.env:not(.open)::after{content:"";position:absolute;right:-8%;top:-8%;width:22%;aspect-ratio:1;border-radius:50%;background:#fff6c9;box-shadow:0 0 8px 3px #ffe27a;animation:twinkle 2.4s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1)}}
+@keyframes swing{0%,100%{rotate:-9deg}50%{rotate:9deg}}
+.env.open img{display:none}
+.env .o{display:none;position:absolute;inset:0;border-radius:4px;background:linear-gradient(#f7e3c2,#e9c995);border:1.5px solid #c9954a;box-shadow:0 2px 6px #0003}
+.env .o::before{content:"";position:absolute;left:0;right:0;top:0;height:38%;background:#e2b673;clip-path:polygon(0 0,100% 0,50% 100%)}
+.env .o b{position:absolute;inset:auto 0 14% 0;text-align:center;color:#8b2635;font-size:clamp(8px,1.2vw,13px);font-weight:700}
+.env.open{cursor:default}
+.env.open .o{display:block;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.4)}}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px;padding:12px 16px;border:1px solid var(--line);background:var(--card);border-radius:14px}
+.bar .ic{width:30px;height:30px;border-radius:50%;background:#f6dcd3;display:grid;place-items:center;flex:none}
+.bar strong{font-size:14px}
+.total{font-size:14px;color:var(--soft)}
+.total b{color:var(--maroon);font-size:16px}
+.dots{margin-left:auto;display:flex;gap:5px}
+.dots span{width:9px;height:9px;rotate:45deg;background:var(--red);transition:.3s}
+.dots span.x{background:transparent;outline:1.5px solid #c9a59f;outline-offset:-1.5px}
+.wish{text-align:center;color:var(--soft);font-size:14px;margin:22px 0 40px}
+.wish::before{content:"✿ ";color:var(--red)}
+/* modal */
+.modal{position:fixed;inset:0;background:#2a0d10b3;display:grid;place-items:center;padding:16px;z-index:9;opacity:0;pointer-events:none;transition:opacity .25s}
+.modal.on{opacity:1;pointer-events:auto}
+.box{position:relative;width:min(380px,100%);text-align:center}
+.big{position:relative;margin:0 auto;width:220px;height:290px}
+.card{position:absolute;left:14px;right:14px;top:30px;bottom:40px;background:#fffaf0;border-radius:10px;padding:18px 14px;box-shadow:0 6px 20px #0004;transition:transform .7s cubic-bezier(.2,.9,.3,1.2) .45s;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#3a2326}
+.card small{font-size:13px;color:#8b2635;font-weight:600}
+.card .amt{font:700 34px/1.1 Lora,serif;color:#c62a30}
+.card p{margin:4px 0 0;font-size:14px;line-height:1.4}
+.pocket{position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(#d2333a,#a81f26);border-radius:0 0 14px 14px;box-shadow:0 10px 30px #0006;z-index:2;display:grid;place-items:center}
+.pocket::after{content:"";width:58px;height:58px;border-radius:50%;background:radial-gradient(#ffe08a,#e2a92b);box-shadow:0 0 0 4px #b3262c,0 0 0 6px #f3c34f}
+.back{position:absolute;inset:38% 0 0 0;background:#9e1b22;border-radius:12px 12px 14px 14px}
+.flap{position:absolute;left:0;right:0;top:38%;height:38%;background:linear-gradient(#e0414a,#bf2a31);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;z-index:3;transition:transform .45s ease-in}
+.flap.up{z-index:0}
+.modal.on .card{transform:translateY(-38%)}
+.modal .card{transform:translateY(40%)}
+.modal.on .flap{transform:rotateX(180deg);z-index:0}
+.card{z-index:1}
+.box h2{font:700 26px Lora,serif;color:#fff3dc;margin:18px 0 6px}
+.box .sub{color:#f6dcc9;margin:0 0 16px;font-size:15px}
+.cta{background:var(--gold);color:#5a1a1f;border:0;border-radius:999px;padding:12px 26px;font-weight:700;min-height:46px;box-shadow:0 4px 0 var(--gold2)}
+.cta:active{translate:0 2px;box-shadow:0 2px 0 var(--gold2)}
+.list{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.list li{background:#fffaf0;border-radius:8px;padding:6px 4px;font-size:13px;color:#8b2635;font-weight:700}
+@media(max-width:600px){.env::before{inset:-40%}.dots{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <div class="brand"><i><svg width="18" height="18" viewBox="0 0 20 20"><g fill="#f7c6cf"><circle cx="10" cy="4.5" r="3.6"/><circle cx="15.2" cy="8.3" r="3.6"/><circle cx="13.2" cy="14.6" r="3.6"/><circle cx="6.8" cy="14.6" r="3.6"/><circle cx="4.8" cy="8.3" r="3.6"/></g><circle cx="10" cy="10" r="2.4" fill="#f3c34f"/></svg></i>Tết Cùng Bạn</div>
+  <button class="pill" id="reset" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v5h5"/></svg>Chơi lại</button>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="eyebrow">✿ TRÒ CHƠI NGÀY TẾT ✿</div>
+    <h1>Hái Lộc Đầu Xuân</h1>
+    <p>Chọn một phong bao trên cây đào để khám phá lộc đầu năm!</p>
+  </section>
+
+  <div class="scene" id="scene"><img src="scene-clean.jpg" alt="Cây đào nở hoa treo 9 phong bao lì xì đỏ trước sân nhà ngày Tết"></div>
+
+  <div class="bar">
+    <span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8b2635" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+    <strong id="left">Còn 9/9 phong bao lì xì</strong>
+    <span class="total">Tổng lộc: <b id="sum">0đ</b></span>
+    <div class="dots" id="dots"></div>
+  </div>
+  <p class="wish">Chúc bạn một năm mới an khang, vạn sự như ý!</p>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="box">
+    <div class="big" id="big">
+      <div class="back"></div>
+      <div class="card"><small id="kind">Lộc đầu xuân</small><div class="amt" id="amt"></div><p id="msg"></p></div>
+      <div class="pocket"></div>
+      <div class="flap"></div>
+    </div>
+    <h2 id="mt">Chúc mừng năm mới!</h2>
+    <p class="sub" id="sub"></p>
+    <ul class="list" id="list" hidden></ul>
+    <button class="cta" id="ok" type="button">Nhận lộc</button>
+  </div>
+</div>
+
+<script>
+{
+// top-left of each envelope in the 1108×490 scene image (px)
+const SPOTS=[[315,197],[401,141],[506,163],[615,139],[716,189],[363,266],[458,246],[578,249],[670,276]];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const AMOUNTS=[10000,20000,20000,50000,50000,50000,100000,100000,200000,500000];
+const WISHES=[
+ ["Lộc sức khỏe","Năm mới dồi dào sức khỏe, cười tươi như hoa đào."],
+ ["Lộc tài","Tiền vào như nước, tiền ra nhỏ giọt."],
+ ["Lộc bình an","Một năm êm ấm, gia đình sum vầy."],
+ ["Lộc học hành","Học đâu nhớ đó, thi đâu đậu đó."],
+ ["Lộc công việc","Công việc hanh thông, thăng tiến vèo vèo."],
+ ["Lộc tình duyên","Duyên tới đầy tay, tim luôn rộn ràng."],
+ ["Lộc may mắn","Vạn sự như ý, cầu gì được nấy."],
+ ["Lộc niềm vui","Ngày nào cũng vui, chuyện gì cũng suôn."],
+ ["Lộc bạn bè","Bạn bè quây quần, tiếng cười rộn rã."],
+ ["Lộc an khang","An khang thịnh vượng, phát tài phát lộc."]];
+const fmt=n=>n.toLocaleString('vi-VN')+'đ';
+const $=id=>document.getElementById(id);
+const scene=$('scene'),modal=$('modal');
+let state={opened:[],prizes:[]},finale=false;
+
+function deal(){
+  const w=[...WISHES].sort(()=>Math.random()-.5);
+  return SPOTS.map((_,i)=>({a:AMOUNTS[Math.floor(Math.random()*AMOUNTS.length)],k:w[i][0],m:w[i][1]}));
+}
+function newGame(){state={opened:[],prizes:deal()};render()}
+
+SPOTS.forEach(([x,y],i)=>{
+  const b=document.createElement('button');
+  b.className='env';b.type='button';b.dataset.i=i;
+  b.style.left=(x/1108*100)+'%';b.style.top=(y/490*100)+'%';b.style.setProperty('--d',(i*0.37%2.4)+'s');
+  b.innerHTML=`<span class="s"></span><img src="env${i}.png" alt=""><span class="o"><b></b></span>`;
+  b.addEventListener('click',()=>pick(i));
+  // random sway: new amplitude and speed every swing, starting out of step
+  const gust=()=>{const big=b.dataset.g;delete b.dataset.g;b.style.setProperty('--a',(big?rnd(8,12):rnd(2,6)).toFixed(1)+'deg');b.style.setProperty('--t',rnd(2.2,4.2).toFixed(2)+'s')};
+  gust();b.style.animationDelay=(-rnd(0,4)).toFixed(2)+'s';
+  b.addEventListener('animationiteration',e=>{if(e.animationName==='sway')gust()});
+  scene.appendChild(b);
+});
+// a breeze now and then: a few envelopes swing harder on their next sway
+setInterval(()=>{const all=[...scene.querySelectorAll('.env')];for(let k=0;k<3;k++)all[Math.floor(Math.random()*all.length)].dataset.g=1},6000);
+for(let i=0;i<14;i++){
+  const p=document.createElement('i');p.className='petal';
+  p.style.left=(10+Math.random()*95)+'%';
+  p.style.animationDuration=(7+Math.random()*7)+'s';
+  p.style.animationDelay=(-Math.random()*14)+'s';
+  scene.appendChild(p);
+}
+
+function render(){
+  const n=state.opened.length,left=SPOTS.length-n;
+  document.querySelectorAll('.env').forEach(b=>{
+    const i=+b.dataset.i,o=state.opened.includes(i);
+    b.classList.toggle('open',o);
+    b.querySelector('b').textContent=o?fmt(state.prizes[i].a/1000).replace('đ','k'):'';
+    b.setAttribute('aria-label',o?'Đã mở: '+fmt(state.prizes[i].a):'Phong bao lì xì số '+(i+1));
+  });
+  $('left').textContent=left?`Còn ${left}/${SPOTS.length} phong bao lì xì`:'Đã hái hết lộc!';
+  $('sum').textContent=fmt(state.opened.reduce((s,i)=>s+state.prizes[i].a,0));
+  $('dots').innerHTML=SPOTS.map((_,i)=>`<span class="${i<n?'x':''}"></span>`).join('');
+  window.claude?.hot?.snapshot?.(()=>state);
+}
+
+function show(){modal.classList.remove('on');void modal.offsetWidth;modal.classList.add('on');$('ok').focus()}
+
+function pick(i){
+  if(state.opened.includes(i))return;
+  state.opened.push(i);
+  const p=state.prizes[i];
+  $('kind').textContent=p.k;$('amt').textContent=fmt(p.a);$('msg').textContent=p.m;
+  $('mt').textContent=p.a>=200000?'Lộc to quá trời!':'Chúc mừng năm mới!';
+  $('sub').textContent=`Bạn vừa hái được ${fmt(p.a)} tiền lì xì.`;
+  $('list').hidden=true;$('big').hidden=false;
+  $('ok').textContent=state.opened.length===SPOTS.length?'Xem tổng lộc':'Nhận lộc';
+  finale=false;render();show();
+}
+
+function summary(){
+  const total=state.opened.reduce((s,i)=>s+state.prizes[i].a,0);
+  $('big').hidden=true;
+  $('mt').textContent='Bạn đã hái trọn 9 phong bao!';
+  $('sub').textContent=`Tổng lộc đầu xuân: ${fmt(total)}. Gửi link cho bạn bè xem ai hái được nhiều hơn nhé!`;
+  $('list').innerHTML=state.opened.map(i=>`<li>${fmt(state.prizes[i].a)}</li>`).join('');
+  $('list').hidden=false;$('ok').textContent='Chơi lại';finale=true;show();
+}
+
+$('ok').addEventListener('click',()=>{
+  modal.classList.remove('on');
+  if(finale){newGame();return}
+  if(state.opened.length===SPOTS.length)setTimeout(summary,250);
+});
+modal.addEventListener('click',e=>{if(e.target===modal&&!finale)modal.classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('on')});
+$('reset').addEventListener('click',()=>{modal.classList.remove('on');newGame()});
+
+const start=d=>{if(d&&Array.isArray(d.opened)&&Array.isArray(d.prizes)&&d.prizes.length===SPOTS.length){state=d;render()}else newGame()};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
