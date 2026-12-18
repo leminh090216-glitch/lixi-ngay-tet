@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hái Lộc Đầu Xuân</title>
-<meta name="claude:search" content="Trò chơi ngày Tết Hái Lộc Đầu Xuân: chọn phong bao lì xì đỏ treo trên cây đào trước sân nhà để mở ra lộc đầu năm và lời chúc. Có 9 phong bao, mỗi lần mở hiện số tiền lì xì và câu chúc, cộng dồn tổng lộc, có nút chơi lại. Giao diện tông hồng đào, đỏ và vàng, giống trò bốc lì xì may mắn.">
+<meta name="claude:search" content="Trò chơi ngày Tết Hái Lộc Đầu Xuân: chọn phong bao lì xì đỏ treo trên cây đào trước sân nhà để mở ra lộc đầu năm và lời chúc. Có 9 phong bao, mỗi lần mở hiện số tiền lì xì và câu chúc, cộng dồn tổng lộc. Hái hết lộc sẽ mở trò Lắc Lộc Con Giáp: đặt lộc vào 6 ô rồng, mèo, hổ, ngựa, dê, rắn và lắc 2 xúc sắc. Giao diện tông hồng đào, đỏ và vàng, giống trò bốc lì xì may mắn.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -89,6 +89,51 @@ h1{font:700 clamp(34px,6vw,54px)/1.05 Lora,serif;color:var(--maroon);margin:10px
 .cta:active{translate:0 2px;box-shadow:0 2px 0 var(--gold2)}
 .list{list-style:none;padding:0;margin:0 0 16px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .list li{background:#fffaf0;border-radius:8px;padding:6px 4px;font-size:13px;color:#8b2635;font-weight:700}
+/* lắc lộc */
+.lac{margin:8px 0 48px;padding:28px 20px;border-radius:22px;background:linear-gradient(160deg,#9e1b22,#6e1218);color:#fff3dc;box-shadow:0 18px 50px -24px #6e1218}
+.lac[hidden]{display:none}
+.lac .eyebrow{color:#f3c34f}
+.lac h2{font:700 clamp(28px,4.6vw,42px)/1.05 Lora,serif;text-align:center;margin:8px 0 6px;color:#fff3dc}
+.lac .lead{text-align:center;margin:0 0 22px;color:#f6d2c2;font-size:15px}
+.lac-body{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px;align-items:start}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.tile{position:relative;background:#fff6e6;border:3px solid #f3c34f;border-radius:16px;padding:10px 6px 8px;color:#6e1218;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .15s,box-shadow .2s;min-height:120px}
+.tile:hover:not(:disabled){transform:translateY(-3px);box-shadow:0 8px 18px -8px #000a}
+.tile svg{width:62%;max-width:84px;aspect-ratio:1}
+.tile span{font:700 16px Lora,serif}
+.tile em{position:absolute;top:6px;right:6px;font-style:normal;font-size:12px;font-weight:700;background:#c62a30;color:#fff;border-radius:999px;padding:2px 8px;box-shadow:0 0 0 2px #f3c34f}
+.tile em:empty{display:none}
+.tile.hit{animation:glow 1s ease-in-out 3;box-shadow:0 0 0 4px #ffe08a,0 0 26px 6px #ffd76a}
+.tile.hit.x2{box-shadow:0 0 0 6px #ffe08a,0 0 36px 12px #ffd76a}
+@keyframes glow{50%{transform:scale(1.05)}}
+.table{background:#00000033;border:1px solid #ffffff22;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.purse{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:#f6d2c2}
+.purse b{display:block;font:700 22px Lora,serif;color:#ffe08a}
+.plate{position:relative;height:150px;border-radius:50%;background:radial-gradient(#fff6e6 0 55%,#f0d9b5 56% 62%,#c98a1c 63% 66%,transparent 67%);display:flex;justify-content:center;align-items:center;gap:16px}
+.die{width:68px;height:68px;border-radius:14px;background:#fffdf7;border:2px solid #c62a30;box-shadow:inset 0 -5px 0 #e9d6bd,0 6px 10px #0005;display:grid;place-items:center;color:#6e1218}
+.die svg{width:52px;height:52px}
+.die.roll{animation:tumble .32s linear infinite}
+.die.roll+.die.roll{animation-duration:.27s;animation-direction:reverse}
+@keyframes tumble{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-8px,-14px) rotate(90deg)}50%{transform:translate(4px,-6px) rotate(180deg)}75%{transform:translate(8px,-12px) rotate(270deg)}100%{transform:translate(0,0) rotate(360deg)}}
+.result{min-height:66px;text-align:center;font-weight:600;font-size:15px;line-height:1.4}
+.result b{color:#ffe08a}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.chip{width:56px;height:56px;border-radius:50%;border:3px dashed #fff6;background:#c62a30;color:#fff;font-weight:700;font-size:14px}
+.chip[aria-pressed=true]{background:#f3c34f;color:#6e1218;border-color:#fff;transform:scale(1.08)}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.acts{display:flex;gap:10px}
+.acts button{flex:1}
+.ghost{background:transparent;color:#fff3dc;border:1.5px solid #ffffff66;border-radius:999px;padding:10px 14px;font-weight:600;min-height:46px}
+.ghost:disabled,.cta:disabled{opacity:.45;cursor:not-allowed}
+.rules{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rules li{background:#00000026;border-radius:14px;padding:12px 14px;font-size:14px;color:#f6d2c2}
+.rules b{display:block;font:700 18px Lora,serif;color:#fff3dc}
+.rules i{font-style:normal;color:#ffe08a;font-weight:700}
+.hist{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:14px;font-size:13px;color:#f6d2c2}
+.hist span{background:#00000033;border-radius:999px;padding:3px 10px}
+.hist .w{color:#ffe08a}.hist .l{color:#ff9d9d}
+@media(max-width:760px){.lac-body{grid-template-columns:minmax(0,1fr)}.rules{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.tile{min-height:100px}.tile span{font-size:14px}.lac{padding:22px 12px}}
 @media(max-width:600px){.env::before{inset:-40%}.dots{margin-left:0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.petal{display:none}}
 </style>
@@ -115,6 +160,28 @@ h1{font:700 clamp(34px,6vw,54px)/1.05 Lora,serif;color:var(--maroon);margin:10px
     <div class="dots" id="dots"></div>
   </div>
   <p class="wish">Chúc bạn một năm mới an khang, vạn sự như ý!</p>
+
+  <section class="lac" id="lac" hidden aria-labelledby="lacT">
+    <div class="eyebrow">✿ TRÒ CHƠI MAY MẮN ✿</div>
+    <h2 id="lacT">Lắc Lộc Con Giáp</h2>
+    <p class="lead">Chọn mệnh giá, đặt lộc vừa hái vào các ô con giáp rồi lắc 2 xúc sắc.</p>
+    <div class="lac-body">
+      <div class="board" id="board"></div>
+      <div class="table">
+        <div class="purse"><div>Lộc của bạn<b id="wallet">0đ</b></div><div style="text-align:right">Đang đặt<b id="stake">0đ</b></div></div>
+        <div class="plate"><div class="die" id="d0"></div><div class="die" id="d1"></div></div>
+        <div class="result" id="result" aria-live="polite">Đặt lộc vào ít nhất một ô để bắt đầu.</div>
+        <div class="chips" id="chips"></div>
+        <div class="acts"><button class="ghost" id="clear" type="button">Xóa cược</button><button class="ghost" id="again" type="button">Cược lại</button><button class="cta" id="roll" type="button">Lắc!</button></div>
+      </div>
+    </div>
+    <ul class="rules">
+      <li><b>Trúng 1 lần</b>1 xúc sắc ra con giáp của ô: <i>nhận lại nguyên</i> số lộc đặt ở ô đó.</li>
+      <li><b>Trúng 2 lần</b>Cả 2 xúc sắc ra con giáp của ô: <i>nhận gấp đôi</i> số lộc đặt ở ô đó.</li>
+      <li><b>Không trúng</b>Không xúc sắc nào ra con giáp của ô: <i>mất hết</i> số lộc đặt ở ô đó.</li>
+    </ul>
+    <div class="hist" id="hist"></div>
+  </section>
 </main>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
@@ -158,7 +225,7 @@ function deal(){
   const w=[...WISHES].sort(()=>Math.random()-.5);
   return SPOTS.map((_,i)=>({a:AMOUNTS[Math.floor(Math.random()*AMOUNTS.length)],k:w[i][0],m:w[i][1]}));
 }
-function newGame(){state={opened:[],prizes:deal()};render()}
+function newGame(){state={opened:[],prizes:deal(),lac:lac0()};lastBets=null;$('result').textContent='Đặt lộc vào ít nhất một ô để bắt đầu.';board.querySelectorAll('.tile').forEach(x=>x.classList.remove('hit','x2'));render()}
 
 SPOTS.forEach(([x,y],i)=>{
   const b=document.createElement('button');
@@ -193,6 +260,8 @@ function render(){
   $('left').textContent=left?`Còn ${left}/${SPOTS.length} phong bao lì xì`:'Đã hái hết lộc!';
   $('sum').textContent=fmt(state.opened.reduce((s,i)=>s+state.prizes[i].a,0));
   $('dots').innerHTML=SPOTS.map((_,i)=>`<span class="${i<n?'x':''}"></span>`).join('');
+  if(!left&&state.lac.wallet==null)state.lac.wallet=state.opened.reduce((s,i)=>s+state.prizes[i].a,0);
+  renderLac();
   window.claude?.hot?.snapshot?.(()=>state);
 }
 
@@ -214,21 +283,92 @@ function summary(){
   const total=state.opened.reduce((s,i)=>s+state.prizes[i].a,0);
   $('big').hidden=true;
   $('mt').textContent='Bạn đã hái trọn 9 phong bao!';
-  $('sub').textContent=`Tổng lộc đầu xuân: ${fmt(total)}. Gửi link cho bạn bè xem ai hái được nhiều hơn nhé!`;
+  $('sub').textContent=`Tổng lộc đầu xuân: ${fmt(total)}. Mang lộc xuống chơi Lắc Lộc Con Giáp để thử vận may nhé!`;
   $('list').innerHTML=state.opened.map(i=>`<li>${fmt(state.prizes[i].a)}</li>`).join('');
-  $('list').hidden=false;$('ok').textContent='Chơi lại';finale=true;show();
+  $('list').hidden=false;$('ok').textContent='Chơi Lắc Lộc';finale=true;show();
 }
 
 $('ok').addEventListener('click',()=>{
   modal.classList.remove('on');
-  if(finale){newGame();return}
+  if(finale){finale=false;lac.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
   if(state.opened.length===SPOTS.length)setTimeout(summary,250);
 });
 modal.addEventListener('click',e=>{if(e.target===modal&&!finale)modal.classList.remove('on')});
 addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('on')});
 $('reset').addEventListener('click',()=>{modal.classList.remove('on');newGame()});
 
-const start=d=>{if(d&&Array.isArray(d.opened)&&Array.isArray(d.prizes)&&d.prizes.length===SPOTS.length){state=d;render()}else newGame()};
+/* ---------- Lắc Lộc Con Giáp ---------- */
+const S=(b,c)=>`<svg viewBox="0 0 64 64" aria-hidden="true">${b}</svg>`;
+const ANIMALS=[
+ {n:'Rồng',svg:S(`<path d="M10 36 L2 30 L8 28 L2 22 L10 22 L8 14 L17 20Z" fill="#c62a30"/><path d="M24 21C20 12 22 6 28 4C26 10 28 14 32 20Z M30 20C30 12 34 8 40 8C36 12 36 16 38 22Z" fill="#e2a92b"/><path d="M10 36C10 24 20 18 32 20L46 24C54 26 58 30 58 34C58 38 54 40 50 40L40 40L46 46L36 46C26 48 14 46 10 36Z" fill="#2f8f6f"/><path d="M40 40L46 46L36 46Z" fill="#fff"/><path d="M30 24q8-4 14 2" stroke="#1d5e48" stroke-width="2" fill="none"/><ellipse cx="38" cy="29" rx="3.5" ry="2.4" fill="#f3c34f"/><circle cx="38.5" cy="29" r="1.3" fill="#222"/><circle cx="54" cy="31" r="1.2" fill="#1d5e48"/><path d="M56 35C63 41 61 50 53 52M48 40C50 50 45 57 37 58" stroke="#e2a92b" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M18 34q4 4 10 3" stroke="#1d5e48" stroke-width="1.5" fill="none"/>`)},
+ {n:'Mèo',svg:S(`<path d="M13 28L11 7L27 18Z M51 28L53 7L37 18Z" fill="#8f8f9c"/><path d="M16 22L15 12L23 18Z M48 22L49 12L41 18Z" fill="#f2a7b5"/><ellipse cx="32" cy="37" rx="22" ry="19" fill="#a3a3b1"/><path d="M26 19l2 6M32 18v7M38 19l-2 6" stroke="#77778a" stroke-width="2.2" stroke-linecap="round"/><ellipse cx="24" cy="35" rx="3.8" ry="4.6" fill="#f3c34f"/><ellipse cx="40" cy="35" rx="3.8" ry="4.6" fill="#f3c34f"/><ellipse cx="24" cy="35" rx="1.2" ry="4" fill="#222"/><ellipse cx="40" cy="35" rx="1.2" ry="4" fill="#222"/><path d="M29.5 42h5l-2.5 2.8z" fill="#e07a8a"/><path d="M32 44.5q-2 3-5 2M32 44.5q2 3 5 2" stroke="#333" fill="none" stroke-width="1.3"/><path d="M6 41l13 1M6 47l13-2M58 41l-13 1M58 47l-13-2" stroke="#555" stroke-width="1.1"/>`)},
+ {n:'Hổ',svg:S(`<circle cx="14" cy="17" r="7.5" fill="#f08a24"/><circle cx="50" cy="17" r="7.5" fill="#f08a24"/><circle cx="14" cy="17" r="3.5" fill="#3a2320"/><circle cx="50" cy="17" r="3.5" fill="#3a2320"/><ellipse cx="32" cy="36" rx="24" ry="21" fill="#f08a24"/><path d="M32 17v8M25 18l2.5 6M39 18l-2.5 6M8 32l9 2M8 39h9M56 32l-9 2M56 39h-9" stroke="#3a2320" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="26.5" cy="46" rx="7" ry="6" fill="#fff6e6"/><ellipse cx="37.5" cy="46" rx="7" ry="6" fill="#fff6e6"/><circle cx="23.5" cy="33" r="3.2" fill="#3a2320"/><circle cx="40.5" cy="33" r="3.2" fill="#3a2320"/><circle cx="24.5" cy="32" r="1" fill="#fff"/><circle cx="41.5" cy="32" r="1" fill="#fff"/><path d="M28.5 40h7l-3.5 4z" fill="#3a2320"/>`)},
+ {n:'Ngựa',svg:S(`<path d="M40 8C48 6 56 14 58 24C60 34 60 46 58 58L54 58C55 44 54 30 48 18Z" fill="#4a2a1a"/><path d="M38 11L41 2L46 11Z" fill="#a0623a"/><path d="M40 8C30 10 22 18 18 30L10 44C8 50 12 56 18 55L26 53C30 52 32 48 34 44L40 36C44 46 46 54 48 58L56 58C56 40 52 22 46 12Z" fill="#a0623a"/><path d="M10 44C8 50 12 56 18 55L26 53C24 49 18 45 10 44Z" fill="#7c4628"/><circle cx="30" cy="23" r="2.8" fill="#222"/><circle cx="30.8" cy="22.2" r=".9" fill="#fff"/><circle cx="14" cy="48" r="1.6" fill="#3a2010"/><path d="M36 14q6 2 8 8" stroke="#4a2a1a" stroke-width="3" fill="none"/>`)},
+ {n:'Dê',svg:S(`<path d="M22 17C14 5 3 9 7 20C9 25 14 23 14 19M42 17C50 5 61 9 57 20C55 25 50 23 50 19" stroke="#b38b5d" stroke-width="4.5" fill="none" stroke-linecap="round"/><ellipse cx="13" cy="27" rx="8" ry="3.6" fill="#e6d8bf" transform="rotate(18 13 27)"/><ellipse cx="51" cy="27" rx="8" ry="3.6" fill="#e6d8bf" transform="rotate(-18 51 27)"/><path d="M28 46L32 61L36 46Z" fill="#e6d8bf"/><path d="M19 19Q32 12 45 19L43 40Q32 55 21 40Z" fill="#f7eedf" stroke="#c9b79a" stroke-width="1.5"/><ellipse cx="26" cy="29" rx="3.4" ry="2.6" fill="#e2a92b"/><ellipse cx="38" cy="29" rx="3.4" ry="2.6" fill="#e2a92b"/><rect x="24" y="28.3" width="4" height="1.4" rx=".7" fill="#222"/><rect x="36" y="28.3" width="4" height="1.4" rx=".7" fill="#222"/><ellipse cx="32" cy="42" rx="5" ry="3.4" fill="#f2c6c6"/><path d="M30 41.5h4" stroke="#8b5a5a" stroke-width="1.3" stroke-linecap="round"/>`)},
+ {n:'Rắn',svg:S(`<path d="M12 52C3 52 3 40 15 40L45 40C57 40 57 28 45 28L26 28C15 28 15 16 27 16L38 16" stroke="#3f9a5a" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M12 52C3 52 3 40 15 40L45 40C57 40 57 28 45 28L26 28C15 28 15 16 27 16L38 16" stroke="#b6e39a" stroke-width="3" fill="none" stroke-dasharray="2 6" stroke-linecap="round"/><ellipse cx="44" cy="15" rx="9" ry="6.5" fill="#3f9a5a"/><circle cx="46.5" cy="12.5" r="1.8" fill="#f3c34f"/><circle cx="46.8" cy="12.5" r=".8" fill="#222"/><path d="M52.5 16.5h6l2.5-2.5M58.5 16.5l2.5 2.5" stroke="#c62a30" stroke-width="1.5" fill="none" stroke-linecap="round"/>`)}];
+const CHIPS=[10000,20000,50000,100000];
+let chip=CHIPS[0],rolling=false,lastBets=null;
+const board=$('board'),lac=$('lac');
+board.innerHTML=ANIMALS.map((a,i)=>`<button class="tile" type="button" data-a="${i}">${a.svg}<span>${a.n}</span><em></em></button>`).join('');
+$('chips').innerHTML=CHIPS.map(c=>`<button class="chip" type="button" data-c="${c}">${c/1000}k</button>`).join('');
+const dice=[$('d0'),$('d1')];
+const lac0=()=>({wallet:null,bets:[0,0,0,0,0,0],dice:[0,2],hist:[]});
+const stakeOf=()=>state.lac.bets.reduce((s,v)=>s+v,0);
+
+function renderLac(){
+  const L=state.lac,done=state.opened.length===SPOTS.length;
+  lac.hidden=!done;
+  if(!done)return;
+  const st=stakeOf(),free=L.wallet-st;
+  $('wallet').textContent=fmt(free);$('stake').textContent=fmt(st);
+  board.querySelectorAll('.tile').forEach(t=>{const v=L.bets[t.dataset.a];t.querySelector('em').textContent=v?(v/1000)+'k':'';t.disabled=rolling;t.setAttribute('aria-label',`${ANIMALS[t.dataset.a].n}${v?', đang đặt '+fmt(v):''}`)});
+  $('chips').querySelectorAll('.chip').forEach(c=>{const v=+c.dataset.c;c.setAttribute('aria-pressed',v===chip);c.disabled=rolling||v>free});
+  if(!rolling)dice.forEach((d,i)=>d.innerHTML=ANIMALS[L.dice[i]].svg);
+  $('roll').disabled=rolling||!st;$('clear').disabled=rolling||!st;
+  const lb=lastBets&&lastBets.reduce((s,v)=>s+v,0);
+  $('again').disabled=rolling||!lb||st>0||lb>L.wallet;
+  $('hist').innerHTML=L.hist.slice(-8).map(h=>`<span class="${h.d>0?'w':h.d<0?'l':''}">${ANIMALS[h.r[0]].n} · ${ANIMALS[h.r[1]].n}: ${h.d>0?'+':''}${fmt(h.d)}</span>`).join('');
+}
+
+board.addEventListener('click',e=>{
+  const t=e.target.closest('.tile');if(!t||rolling)return;
+  const L=state.lac;
+  if(L.wallet-stakeOf()<chip){$('result').textContent='Không đủ lộc cho mệnh giá này, hãy chọn mệnh giá nhỏ hơn.';return}
+  L.bets[t.dataset.a]+=chip;
+  board.querySelectorAll('.tile').forEach(x=>x.classList.remove('hit','x2'));
+  $('result').textContent=`Đã đặt ${fmt(stakeOf())}. Bấm Lắc khi sẵn sàng!`;
+  render();
+});
+$('chips').addEventListener('click',e=>{const c=e.target.closest('.chip');if(c){chip=+c.dataset.c;renderLac()}});
+$('clear').addEventListener('click',()=>{state.lac.bets=[0,0,0,0,0,0];$('result').textContent='Đã xóa cược.';render()});
+$('again').addEventListener('click',()=>{state.lac.bets=[...lastBets];$('result').textContent=`Đặt lại như ván trước: ${fmt(stakeOf())}.`;render()});
+
+$('roll').addEventListener('click',()=>{
+  const L=state.lac,st=stakeOf();if(!st||rolling)return;
+  rolling=true;lastBets=[...L.bets];
+  board.querySelectorAll('.tile').forEach(x=>x.classList.remove('hit','x2'));
+  $('result').textContent='Đang lắc...';
+  const r=[Math.floor(Math.random()*6),Math.floor(Math.random()*6)];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  dice.forEach(d=>d.classList.add('roll'));renderLac();
+  const flick=setInterval(()=>dice.forEach(d=>d.innerHTML=ANIMALS[Math.floor(Math.random()*6)].svg),90);
+  setTimeout(()=>{
+    clearInterval(flick);dice.forEach(d=>d.classList.remove('roll'));
+    // each tile is settled on its own: 0 dice → lose it, 1 die → stake back, 2 dice → double
+    const per=L.bets.map((b,a)=>{const k=r.filter(f=>f===a).length;return {a,b,k,get:k===2?b*2:k===1?b:0}}).filter(x=>x.b>0);
+    const pay=per.reduce((s,x)=>s+x.get,0);
+    L.wallet=L.wallet-st+pay;L.dice=r;L.bets=[0,0,0,0,0,0];
+    L.hist.push({r,d:pay-st});if(L.hist.length>30)L.hist.shift();
+    r.forEach(f=>{const t=board.children[f];if(lastBets[f]>0)t.classList.add(r[0]===r[1]?'x2':'hit','hit')});
+    const names=`<b>${ANIMALS[r[0]].n}</b> và <b>${ANIMALS[r[1]].n}</b>`;
+    const line=per.map(x=>`${ANIMALS[x.a].n} ${x.k===2?'gấp đôi '+fmt(x.get):x.k===1?'hoàn '+fmt(x.get):'mất '+fmt(x.b)}`).join(' · ');
+    const net=pay-st;
+    $('result').innerHTML=`Ra ${names}.<br>${line}<br>`+(net>0?`Lời <b>+${fmt(net)}</b>`:net<0?`Lỗ <b>${fmt(net)}</b>`:`Hòa vốn`)+(L.wallet<=0?'. Bạn đã hết lộc, bấm Chơi lại ở trên để hái lộc mới!':'');
+    rolling=false;render();
+  },reduce?200:1400);
+});
+
+const start=d=>{if(d&&Array.isArray(d.opened)&&Array.isArray(d.prizes)&&d.prizes.length===SPOTS.length){state=d;if(!state.lac)state.lac=lac0();render()}else newGame()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
