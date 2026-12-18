@@ -176,8 +176,8 @@ h1{font:700 clamp(34px,6vw,54px)/1.05 Lora,serif;color:var(--maroon);margin:10px
       </div>
     </div>
     <ul class="rules">
-      <li><b>Trúng 1 lần</b>1 xúc sắc ra con giáp của ô: <i>nhận lại nguyên</i> số lộc đặt ở ô đó.</li>
-      <li><b>Trúng 2 lần</b>Cả 2 xúc sắc ra con giáp của ô: <i>nhận gấp đôi</i> số lộc đặt ở ô đó.</li>
+      <li><b>Trúng 1 lần</b>1 xúc sắc ra con giáp của ô: <i>nhận lại gấp đôi</i> số lộc đặt ở ô đó.</li>
+      <li><b>Trúng 2 lần</b>Cả 2 xúc sắc ra con giáp của ô: <i>nhận gấp 5</i> số lộc đặt ở ô đó.</li>
       <li><b>Không trúng</b>Không xúc sắc nào ra con giáp của ô: <i>mất hết</i> số lộc đặt ở ô đó.</li>
     </ul>
     <div class="hist" id="hist"></div>
@@ -354,14 +354,14 @@ $('roll').addEventListener('click',()=>{
   const flick=setInterval(()=>dice.forEach(d=>d.innerHTML=ANIMALS[Math.floor(Math.random()*6)].svg),90);
   setTimeout(()=>{
     clearInterval(flick);dice.forEach(d=>d.classList.remove('roll'));
-    // each tile is settled on its own: 0 dice → lose it, 1 die → stake back, 2 dice → double
-    const per=L.bets.map((b,a)=>{const k=r.filter(f=>f===a).length;return {a,b,k,get:k===2?b*2:k===1?b:0}}).filter(x=>x.b>0);
+    // each tile is settled on its own: 0 dice → lose it, 1 die → 2× back, 2 dice → 5× back
+    const per=L.bets.map((b,a)=>{const k=r.filter(f=>f===a).length;return {a,b,k,get:k===2?b*5:k===1?b*2:0}}).filter(x=>x.b>0);
     const pay=per.reduce((s,x)=>s+x.get,0);
     L.wallet=L.wallet-st+pay;L.dice=r;L.bets=[0,0,0,0,0,0];
     L.hist.push({r,d:pay-st});if(L.hist.length>30)L.hist.shift();
     r.forEach(f=>{const t=board.children[f];if(lastBets[f]>0)t.classList.add(r[0]===r[1]?'x2':'hit','hit')});
     const names=`<b>${ANIMALS[r[0]].n}</b> và <b>${ANIMALS[r[1]].n}</b>`;
-    const line=per.map(x=>`${ANIMALS[x.a].n} ${x.k===2?'gấp đôi '+fmt(x.get):x.k===1?'hoàn '+fmt(x.get):'mất '+fmt(x.b)}`).join(' · ');
+    const line=per.map(x=>`${ANIMALS[x.a].n} ${x.k===2?'gấp 5: '+fmt(x.get):x.k===1?'gấp đôi: '+fmt(x.get):'mất '+fmt(x.b)}`).join(' · ');
     const net=pay-st;
     $('result').innerHTML=`Ra ${names}.<br>${line}<br>`+(net>0?`Lời <b>+${fmt(net)}</b>`:net<0?`Lỗ <b>${fmt(net)}</b>`:`Hòa vốn`)+(L.wallet<=0?'. Bạn đã hết lộc, bấm Chơi lại ở trên để hái lộc mới!':'');
     rolling=false;render();
